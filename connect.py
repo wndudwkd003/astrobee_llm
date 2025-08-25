@@ -1,13 +1,16 @@
 import argparse
 import json
 import socket
-
+import yaml
 from astrobee_package.client import robot_move
+
+server_config = yaml.safe_load(open("config.yaml"))
+server_ip, server_port = server_config["server_ip"], server_config["server_port"]
 
 def parse_args():
     p = argparse.ArgumentParser(description="BitNet TCP 클라이언트 (서버 출력만 수신)")
-    p.add_argument("--host", default="117.16.153.58")
-    p.add_argument("--port", type=int, default=51233)
+    p.add_argument("--host", default=server_ip)
+    p.add_argument("--port", type=int, default=server_port)
     return p.parse_args()
 
 def recv_lines(sock: socket.socket):
